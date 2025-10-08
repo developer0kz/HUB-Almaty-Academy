@@ -1,0 +1,394 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --accent: linear-gradient(135deg, #3a86ff 0%, #6c63ff 100%);
+  --text: #e6f0ff;
+  --text-dark: #ffffff;
+  --heading-color: #bcd4ff;
+  --highlight: #6c63ff;
+}
+
+/* Base */
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  margin: 0;
+  background: radial-gradient(1000px 600px at 15% 10%, rgba(80, 120, 255, 0.12), transparent),
+              radial-gradient(1200px 500px at 85% 80%, rgba(60, 90, 200, 0.15), transparent),
+              linear-gradient(180deg, #0a0f1f, #0b1a33);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar-transparent {
+  background: transparent;
+}
+
+.navbar .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar .nav-link:hover {
+  color: var(--highlight) !important;
+}
+
+/* Logo */
+.logo-glass {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px; height:44px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
+  box-shadow: 0 6px 20px rgba(0, 20, 60, 0.35);
+  backdrop-filter: blur(14px) saturate(180%);
+  font-weight:800;
+  color:#c8d9ff;
+}
+.logo-glass .dot { color: var(--highlight); }
+.brand-text { color:#ffffff; }
+
+/* Glass card */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border-radius: 20px;
+  border:1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: 0 10px 45px rgba(0,0,40,0.45);
+  color: var(--text);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.glass-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 70px rgba(40,60,140,0.55);
+}
+
+/* Blobs */
+#bg-blobs { position:fixed; inset:0; z-index:-1; }
+.blob {
+  position:absolute;
+  width:65vmax; height:65vmax;
+  opacity:0.45;
+  filter: blur(50px);
+}
+.blob-1 {
+  left:-15%; top:-20%;
+  background: radial-gradient(circle at 30% 30%, #3a86ff, transparent 70%);
+  animation: float1 14s ease-in-out infinite;
+}
+.blob-2 {
+  right:-10%; bottom:-15%;
+  background: radial-gradient(circle at 60% 60%, #6c63ff, transparent 70%);
+  animation: float2 20s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes float1 {
+  0% { transform:translate(-10%,-20%) scale(1); }
+  50% { transform:translate(-6%,-18%) scale(1.08); }
+  100% { transform:translate(-10%,-20%) scale(1); }
+}
+@keyframes float2 {
+  0% { transform:translate(10%,20%) scale(1); }
+  50% { transform:translate(6%,18%) scale(1.05); }
+  100% { transform:translate(10%,20%) scale(1); }
+}
+
+/* Hover card (курсы) */
+.course-card {
+  transition: transform .5s, box-shadow .5s;
+}
+.course-card:hover {
+  transform: translateY(-14px) rotateX(6deg);
+  box-shadow:0 28px 90px rgba(20,40,100,0.5);
+}
+
+/* Cursor follower */
+#follower {
+  position:fixed;
+  width:40px; height:40px;
+  border-radius:50%;
+  background: radial-gradient(circle, rgba(100,150,255,0.3), transparent 80%);
+  pointer-events:none;
+  mix-blend-mode:screen;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out;
+}
+
+/* Dark theme */
+body.theme-dark {
+  background: linear-gradient(180deg,#060a18,#0b1020 80%);
+  color: #d0e2ff;
+}
+body.theme-dark .glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Sections */
+section {
+  padding: 5rem 0;
+}
+
+section h2 {
+  color: var(--heading-color);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* FAQ */
+.accordion-button {
+  background: rgba(255,255,255,0.05);
+  color: #000000;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: none;
+  transition: background .3s;
+}
+.accordion-button:not(.collapsed) {
+  background: rgba(100,150,255,0.15);
+  color: #1a346b;
+}
+.accordion-body {
+  background: rgba(255,255,255,0.03);
+  color: #000000; /* исправлено */
+  border-left: 2px solid #3a86ff;
+  border-radius: 0 0 12px 12px;
+}
+
+#testimonials .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  color: #e6f0ff;
+  box-shadow: 0 10px 40px rgba(0, 0, 60, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+#testimonials code {
+  font-family: "Fira Code", monospace;
+  color: #9cdcfe;
+  white-space: pre-wrap;
+}
+
+
+
+/* Courses */
+#courses .glass-card {
+  background: linear-gradient(180deg, rgba(60,90,200,0.18), rgba(20,30,80,0.28));
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #f5f7ff;
+}
+
+.skill-box {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #b0dfff;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid transparent;
+  border-image: linear-gradient(120deg, rgba(0,212,255,0.7), rgba(9,9,121,0.7)) 1;
+  border-image-slice: 1;
+
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.25);
+  transition: 0.3s ease;
+}
+
+.skill-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+
+
+ /* Neon text */
+  .neon-text {
+    color: #fff;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff, 0 0 40px #00f7ff;
+    letter-spacing: 1px;
+  }
+
+  /* Glassmorphism */
+  .glass-card {
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Neon glow hover */
+  .neon-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #00f7ff, 0 0 50px #00f7ff;
+  }
+
+  /* Highlight */
+  .highlight {
+    color: #00f7ff;
+    font-weight: bold;
+    text-shadow: 0 0 5px #00f7ff;
+  }
+
+  /* Neon button */
+  .btn-neon {
+    background: transparent;
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: 0.3s ease-in-out;
+    text-transform: uppercase;
+  }
+
+  .btn-neon:hover {
+    background: #00f7ff;
+    color: #000;
+    box-shadow: 0 0 20px #00f7ff;
+  }
+
+  /* Liquid Glass Effect */
+  section#courses {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    position: relative;
+    overflow: hidden;
+  }
+
+  section#courses::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 20%, rgba(0, 247, 255, 0.2), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 150, 0.2), transparent 40%);
+    animation: liquidMove 8s infinite linear;
+    z-index: 0;
+  }
+
+  @keyframes liquidMove {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-10%, -10%) rotate(180deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+  }
+
+  /* Fix layering */
+  #courses .container {
+    position: relative;
+    z-index: 1;
+  }
+
+
+
+
+
+
+    /* Neon text */
+  .neon-text {
+    color: #fff;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+  }
+
+  /* Glassmorphism */
+  .glass-card {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00f7ff, 0 0 50px #00f7ff;
+  }
+
+  /* Marathon card */
+  .marathon-card {
+    background: rgba(0, 247, 255, 0.1);
+  }
+
+  /* Neon button */
+  .btn-neon {
+    background: transparent;
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: 0.3s ease-in-out;
+  }
+  .btn-neon:hover {
+    background: #00f7ff;
+    color: #000;
+    box-shadow: 0 0 20px #00f7ff;
+  }
+
+  /* Countdown style */
+  #countdown div {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    margin: 0 5px;
+    padding: 10px 15px;
+    min-width: 70px;
+  }
+
+/* Liquid Glass Background (фиолетово-неоновый фон) */
+#features {
+  background: radial-gradient(circle at top left, #1a0033, #2a003f 40%, #4b006e 90%);
+  position: relative;
+  overflow: hidden;
+}
+
+#features::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(0, 255, 200, 0.15), transparent 40%),
+    radial-gradient(circle at 70% 70%, rgba(255, 0, 150, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(150, 0, 255, 0.1), transparent 50%);
+  animation: liquidMove 14s infinite linear;
+  z-index: 0;
+}
+
+#features .container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes liquidMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(-6%, -6%) rotate(180deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+
+
+
+
+.course-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.offcanvas {
+  animation: slideIn 0.6s ease forwards;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+

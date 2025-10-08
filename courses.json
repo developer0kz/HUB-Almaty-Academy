@@ -1,0 +1,6 @@
+[
+  {"title": "Frontend разработка", "description": "HTML, CSS, JS и React"},
+  {"title": "Backend разработка", "description": "Python, Django, базы данных"},
+  {"title": "Data Science", "description": "Аналитика данных и машинное обучение"},
+  {"title": "UX/UI Дизайн", "description": "Figma, прототипирование, визуализация"}
+]
